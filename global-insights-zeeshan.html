@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Insights with Zeeshan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=Cinzel:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #0e1f3d;
+    --navy-light: #132848;
+    --gold: #c8a84b;
+    --gold-light: #e8c96a;
+    --gold-pale: #f5e9c0;
+    --white: #f0f4ff;
+    --white-pure: #ffffff;
+    --silver: #b8c6d8;
+    --text-body: #c5d3e8;
+    --border: rgba(200,168,75,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(10,22,40,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+
+  .nav-brand {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .nav-logo {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 2px solid var(--gold);
+    object-fit: cover;
+  }
+
+  .nav-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white-pure);
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-title span { color: var(--gold); display: block; font-size: 0.7rem; letter-spacing: 0.12em; }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--silver);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+  .nav-cta {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    border-radius: 2px;
+    transition: all 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold) !important; color: var(--navy) !important; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer;
+    background: none; border: none; padding: 4px;
+  }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); display: block; transition: all 0.3s; }
+
+  /* ─── PAGES ─── */
+  .page { display: none; min-height: 100vh; padding-top: 70px; }
+  .page.active { display: block; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: calc(100vh - 70px);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 30% 50%, #0e2a5c 0%, #0a1628 55%, #060e1d 100%);
+  }
+
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(200,168,75,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,168,75,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-orb {
+    position: absolute; width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,42,92,0.6) 0%, transparent 70%);
+    top: 50%; right: -100px; transform: translateY(-50%);
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; transform: translateY(-50%) scale(1); }
+    50% { opacity: 1; transform: translateY(-50%) scale(1.05); }
+  }
+
+  .hero-content {
+    max-width: 900px; margin: 0 auto; padding: 4rem 2rem;
+    text-align: center; position: relative; z-index: 2;
+  }
+
+  .hero-logo-wrap {
+    margin-bottom: 2.5rem;
+    display: inline-block;
+    position: relative;
+  }
+
+  .hero-logo-wrap::before {
+    content: '';
+    position: absolute; inset: -8px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,168,75,0.3);
+    animation: spin-slow 20s linear infinite;
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .hero-logo {
+    width: 130px; height: 130px; border-radius: 50%;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 40px rgba(200,168,75,0.3), 0 0 80px rgba(200,168,75,0.1);
+    display: block;
+    object-fit: cover;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem; letter-spacing: 0.25em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--white-pure);
+    margin-bottom: 1rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-title em { color: var(--gold); font-style: normal; }
+
+  .hero-tagline {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--silver); margin-bottom: 2rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-desc {
+    font-size: 1.1rem; color: var(--text-body);
+    max-width: 620px; margin: 0 auto 3rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .btn-primary {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem; letter-spacing: 0.12em;
+    padding: 0.9rem 2.5rem;
+    background: var(--gold);
+    color: var(--navy);
+    border: none; border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    font-weight: 700; text-transform: uppercase;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    box-shadow: 0 8px 30px rgba(200,168,75,0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem; letter-spacing: 0.12em;
+    padding: 0.9rem 2.5rem;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── DIVIDER ─── */
+  .gold-divider {
+    width: 80px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 2rem;
+  }
+
+  /* ─── SECTION ─── */
+  .section {
+    padding: 6rem 2rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .section-dark {
+    background: var(--navy-mid);
+    padding: 6rem 2rem;
+  }
+
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700; color: var(--white-pure);
+    margin-bottom: 1.5rem; line-height: 1.2;
+  }
+
+  .section-subtitle {
+    font-size: 1rem; color: var(--text-body);
+    max-width: 600px;
+  }
+
+  /* ─── MISSION SECTION ─── */
+  .mission-section {
+    background: linear-gradient(135deg, var(--navy-mid) 0%, #0d2040 100%);
+    padding: 6rem 2rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mission-inner {
+    max-width: 900px; margin: 0 auto; text-align: center;
+  }
+
+  .mission-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-style: italic; color: var(--white-pure);
+    line-height: 1.6; margin-bottom: 2rem;
+    position: relative; padding: 0 2rem;
+  }
+
+  .mission-quote::before {
+    content: '"';
+    font-size: 6rem; color: var(--gold); opacity: 0.2;
+    position: absolute; top: -2rem; left: -1rem;
+    font-family: 'Playfair Display', serif; line-height: 1;
+  }
+
+  /* ─── FEATURED ARTICLES ─── */
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem; margin-top: 3rem;
+  }
+
+  .article-card {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: pointer;
+  }
+
+  .article-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+
+  .card-category {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); padding: 1.2rem 1.5rem 0;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--white-pure); padding: 0.75rem 1.5rem;
+    line-height: 1.35;
+  }
+
+  .card-excerpt {
+    font-size: 0.9rem; color: var(--text-body);
+    padding: 0 1.5rem 1.5rem; line-height: 1.6;
+  }
+
+  .card-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .card-date {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem; letter-spacing: 0.1em; color: var(--silver);
+  }
+
+  .card-read {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    color: var(--gold); text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .card-read:hover { opacity: 0.7; }
+
+  /* ─── STATS ─── */
+  .stats-row {
+    display: flex; gap: 3rem; flex-wrap: wrap;
+    justify-content: center; margin-top: 4rem;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900; color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--silver); margin-top: 0.5rem;
+  }
+
+  /* ─── ABOUT PAGE ─── */
+  .about-hero {
+    background: linear-gradient(135deg, var(--navy-mid), #091424);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem; align-items: start;
+    margin-top: 4rem;
+  }
+
+  .about-portrait {
+    text-align: center;
+    position: sticky; top: 100px;
+  }
+
+  .portrait-frame {
+    width: 200px; height: 200px; border-radius: 50%;
+    border: 3px solid var(--gold);
+    background: var(--navy-light);
+    margin: 0 auto 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 40px rgba(200,168,75,0.2);
+    overflow: hidden;
+  }
+
+  .portrait-frame img {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+  }
+
+  .about-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--white-pure); margin-bottom: 0.25rem;
+  }
+
+  .about-role {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem; letter-spacing: 0.15em; color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .about-text {
+    font-size: 1.05rem; color: var(--text-body); line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+
+  .focus-tags {
+    display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem;
+  }
+
+  .tag {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--silver); border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .tag:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── BLOG PAGE ─── */
+  .blog-hero {
+    background: var(--navy-mid);
+    padding: 5rem 2rem 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .categories-bar {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin: 2rem 0;
+  }
+
+  .cat-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.45rem 1.2rem;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--silver);
+    border-radius: 2px; cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .cat-btn:hover, .cat-btn.active {
+    border-color: var(--gold); color: var(--gold);
+    background: rgba(200,168,75,0.08);
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem; margin-top: 3rem;
+  }
+
+  .blog-main .article-card { margin-bottom: 2rem; }
+
+  .featured-article {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: 4px; overflow: hidden;
+    margin-bottom: 2rem;
+    cursor: pointer;
+    transition: all 0.4s;
+  }
+
+  .featured-article:hover {
+    border-color: var(--gold);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+
+  .featured-article-body { padding: 2rem; }
+
+  .featured-article-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--white-pure); line-height: 1.3;
+    margin: 0.75rem 0;
+  }
+
+  .featured-article-excerpt {
+    font-size: 1rem; color: var(--text-body); line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .sidebar-card {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .sidebar-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+    padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-article {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(200,168,75,0.1);
+    cursor: pointer;
+  }
+
+  .sidebar-article:last-child { border-bottom: none; }
+
+  .sidebar-article-cat {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem; letter-spacing: 0.1em;
+    color: var(--gold); text-transform: uppercase;
+  }
+
+  .sidebar-article-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem; color: var(--white-pure);
+    line-height: 1.3; margin-top: 0.2rem;
+    transition: color 0.2s;
+  }
+
+  .sidebar-article:hover .sidebar-article-title { color: var(--gold); }
+
+  /* ─── INTERNSHIP PAGE ─── */
+  .intern-hero {
+    background: linear-gradient(135deg, var(--navy-mid), #091424);
+    padding: 5rem 2rem 4rem; text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem; margin-top: 3rem;
+  }
+
+  .role-card {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 2rem;
+    transition: all 0.4s;
+    position: relative; overflow: hidden;
+  }
+
+  .role-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0); transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .role-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .role-card:hover::before { transform: scaleX(1); }
+
+  .role-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(200,168,75,0.1);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem; font-size: 1.5rem;
+  }
+
+  .role-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--white-pure); margin-bottom: 0.75rem;
+  }
+
+  .role-desc {
+    font-size: 0.9rem; color: var(--text-body); line-height: 1.7;
+  }
+
+  .requirements-section {
+    background: var(--navy-mid);
+    padding: 5rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .req-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem; margin-top: 3rem;
+  }
+
+  .req-box {
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 2rem;
+  }
+
+  .req-box-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+
+  .req-list {
+    list-style: none;
+  }
+
+  .req-list li {
+    font-size: 0.95rem; color: var(--text-body);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(200,168,75,0.1);
+    display: flex; align-items: flex-start; gap: 0.75rem;
+  }
+
+  .req-list li:last-child { border-bottom: none; }
+
+  .req-list li::before {
+    content: '◆';
+    color: var(--gold); font-size: 0.5rem; margin-top: 0.45rem; flex-shrink: 0;
+  }
+
+  .apply-cta {
+    background: linear-gradient(135deg, #0c1e40, #091424);
+    padding: 6rem 2rem; text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ─── CONTACT PAGE ─── */
+  .contact-hero {
+    background: var(--navy-mid);
+    padding: 5rem 2rem 4rem; text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem; margin-top: 4rem;
+  }
+
+  .contact-form {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 2.5rem;
+  }
+
+  .form-group { margin-bottom: 1.5rem; }
+
+  .form-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--silver); display: block; margin-bottom: 0.5rem;
+  }
+
+  .form-input, .form-textarea {
+    width: 100%; padding: 0.85rem 1rem;
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 2px; color: var(--white-pure);
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.95rem;
+    transition: border-color 0.3s;
+    outline: none;
+  }
+
+  .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+
+  .form-textarea { height: 140px; resize: vertical; }
+
+  .contact-info { padding-top: 0.5rem; }
+
+  .contact-info-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.5rem 0; border-bottom: 1px solid var(--border);
+  }
+
+  .contact-info-item:last-child { border-bottom: none; }
+
+  .contact-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(200,168,75,0.1);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1rem;
+  }
+
+  .contact-info-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.25rem;
+  }
+
+  .contact-info-value {
+    font-size: 0.95rem; color: var(--text-body);
+  }
+
+  .social-links {
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .social-link {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--border);
+    color: var(--silver); border-radius: 2px;
+    text-decoration: none; transition: all 0.3s; cursor: pointer;
+  }
+
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060e1d;
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+
+  .footer-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem; letter-spacing: 0.15em;
+    color: var(--white-pure); margin-bottom: 0.5rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.85rem; color: var(--silver); margin-bottom: 2rem;
+  }
+
+  .footer-links {
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 2rem; list-style: none;
+  }
+
+  .footer-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--silver); text-decoration: none; cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 0.8rem; color: rgba(180,200,220,0.4);
+    border-top: 1px solid var(--border); padding-top: 1.5rem;
+  }
+
+  /* ─── NOTICE ─── */
+  .notice {
+    background: rgba(200,168,75,0.08);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.5rem 2rem;
+    margin-top: 3rem; text-align: center;
+    font-size: 0.9rem; color: var(--silver);
+  }
+
+  .notice strong { color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.1em; }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; position: fixed; top: 70px; left: 0; right: 0; bottom: 0; background: rgba(10,22,40,0.98); flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .about-grid, .blog-grid, .contact-grid { grid-template-columns: 1fr; }
+    .about-portrait { position: static; }
+    .stats-row { gap: 2rem; }
+    .hero-title { font-size: 2.4rem; }
+  }
+
+  /* ─── SMOOTH SCROLL CONTENT ─── */
+  .scroll-reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+  .scroll-reveal.revealed { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-brand" onclick="showPage('home')">
+    <img class="nav-logo" src="/mnt/user-data/uploads/ChatGPT_Image_May_8__2026__11_33_55_AM.png" alt="Global Insights Logo" onerror="this.style.display='none'">
+    <div class="nav-title">
+      Global Insights
+      <span>With Zeeshan</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home');closeMenu()" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('about');closeMenu()" id="nav-about">About</a></li>
+    <li><a onclick="showPage('blog');closeMenu()" id="nav-blog">Insights</a></li>
+    <li><a onclick="showPage('internship');closeMenu()" id="nav-internship">Internship</a></li>
+    <li><a onclick="showPage('contact');closeMenu()" id="nav-contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════════ HOME PAGE ══════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orb"></div>
+    <div class="hero-content">
+      <div class="hero-logo-wrap">
+        <img class="hero-logo" src="/mnt/user-data/uploads/ChatGPT_Image_May_8__2026__11_33_55_AM.png" alt="Global Insights with Zeeshan"
+          onerror="this.style.background='var(--navy-light)';this.style.display='flex';this.style.alignItems='center';this.style.justifyContent='center'">
+      </div>
+      <p class="hero-eyebrow">Research · Geopolitics · Global Affairs</p>
+      <h1 class="hero-title">Global <em>Insights</em><br>with Zeeshan</h1>
+      <p class="hero-tagline">Understanding the World Beyond Headlines</p>
+      <p class="hero-desc">A research-driven platform focused on global affairs, geopolitics, and education. Simplifying complex global issues through analysis and insight.</p>
+      <div class="hero-btns">
+        <a class="btn-primary" onclick="showPage('blog')">Explore Insights</a>
+        <a class="btn-outline" onclick="showPage('about')">About the Platform</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <div class="mission-section">
+    <div class="mission-inner">
+      <p class="section-label">Our Mission</p>
+      <div class="gold-divider"></div>
+      <p class="mission-quote">To promote awareness, critical thinking, and understanding of global affairs through research and education.</p>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Articles Published</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Research Areas</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">IR</div>
+          <div class="stat-label">Focused Internships</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Global Perspectives</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Articles -->
+  <section class="section">
+    <p class="section-label">Featured Insights</p>
+    <h2 class="section-title">Latest Research & Analysis</h2>
+    <div class="gold-divider" style="margin:0 0 1rem"></div>
+    <p class="section-subtitle">Cutting-edge analysis on the forces shaping our world — from geopolitical shifts to economic transformations.</p>
+    <div class="articles-grid">
+      <div class="article-card" onclick="showPage('blog')">
+        <div class="card-category">Geopolitics</div>
+        <div class="card-title">The Evolving Architecture of Global Power: From Unipolarity to Strategic Multipolarity</div>
+        <div class="card-excerpt">Examining how the post-Cold War unipolar moment is giving way to a complex multipolar world order with new regional powers asserting influence.</div>
+        <div class="card-footer">
+          <span class="card-date">May 2026</span>
+          <a class="card-read" onclick="showPage('blog')">Read More →</a>
+        </div>
+      </div>
+      <div class="article-card" onclick="showPage('blog')">
+        <div class="card-category">Pakistan Affairs</div>
+        <div class="card-title">Pakistan's Strategic Position in the Indo-Pacific Era: Challenges and Opportunities</div>
+        <div class="card-excerpt">A deep dive into Pakistan's foreign policy recalibration amidst shifting regional alignments and economic pressures from the IMF framework.</div>
+        <div class="card-footer">
+          <span class="card-date">April 2026</span>
+          <a class="card-read" onclick="showPage('blog')">Read More →</a>
+        </div>
+      </div>
+      <div class="article-card" onclick="showPage('blog')">
+        <div class="card-category">Political Economy</div>
+        <div class="card-title">De-Dollarization and the Future of the Global Reserve Currency System</div>
+        <div class="card-excerpt">Nations across the Global South are exploring alternatives to dollar-denominated trade. What does this mean for international financial stability?</div>
+        <div class="card-footer">
+          <span class="card-date">March 2026</span>
+          <a class="card-read" onclick="showPage('blog')">Read More →</a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:3rem">
+      <a class="btn-primary" onclick="showPage('blog')">View All Insights</a>
+    </div>
+  </section>
+
+  <!-- Focus Areas -->
+  <div class="section-dark">
+    <div class="section-inner">
+      <div style="text-align:center; margin-bottom:3rem">
+        <p class="section-label">Research Focus</p>
+        <h2 class="section-title">Areas of Expertise</h2>
+        <div class="gold-divider"></div>
+      </div>
+      <div class="roles-grid">
+        <div class="role-card">
+          <div class="role-icon">🌍</div>
+          <div class="role-title">Global Affairs</div>
+          <div class="role-desc">Comprehensive analysis of international events, bilateral relations, and the dynamics that shape world order.</div>
+        </div>
+        <div class="role-card">
+          <div class="role-icon">🗺️</div>
+          <div class="role-title">Geopolitics</div>
+          <div class="role-desc">Strategic analysis of geography, power, and politics — understanding how location shapes policy and conflict.</div>
+        </div>
+        <div class="role-card">
+          <div class="role-icon">📊</div>
+          <div class="role-title">Political Economy</div>
+          <div class="role-desc">Exploring the intersection of politics and economics — trade wars, sanctions, development models, and monetary policy.</div>
+        </div>
+        <div class="role-card">
+          <div class="role-icon">🇵🇰</div>
+          <div class="role-title">Pakistan Affairs</div>
+          <div class="role-desc">In-depth coverage of Pakistan's domestic politics, foreign policy, and role in regional and global affairs.</div>
+        </div>
+        <div class="role-card">
+          <div class="role-icon">🔬</div>
+          <div class="role-title">Research & Analysis</div>
+          <div class="role-desc">Methodologically rigorous research that cuts through noise and provides evidence-based understanding of complex issues.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="apply-cta">
+    <div style="max-width:600px; margin:0 auto; text-align:center">
+      <p class="section-label">Internship Program</p>
+      <h2 class="section-title" style="margin-bottom:1rem">Join the Research Team</h2>
+      <div class="gold-divider"></div>
+      <p style="color:var(--text-body); margin-bottom:2rem; font-size:1rem">We offer internship opportunities for students of International Relations and related fields. Gain real research experience and build your portfolio.</p>
+      <a class="btn-primary" onclick="showPage('internship')">Learn About Internships</a>
+    </div>
+  </div>
+
+</div>
+<!-- END HOME -->
+
+<!-- ══════════════════════════════════════ ABOUT PAGE ══════════════════════════════════════ -->
+<div id="page-about" class="page">
+
+  <div class="about-hero">
+    <p class="section-label">About</p>
+    <h1 class="section-title">The Platform & Its Mission</h1>
+    <div class="gold-divider"></div>
+    <p style="color:var(--text-body); max-width:600px; margin:0 auto; font-size:1rem">An independent research and educational platform committed to making global knowledge accessible.</p>
+  </div>
+
+  <section class="section">
+    <div class="about-grid">
+      <div class="about-portrait">
+        <div class="portrait-frame">
+          <img src="/mnt/user-data/uploads/ChatGPT_Image_May_8__2026__11_33_55_AM.png" alt="Muhammad Zeeshan"
+            onerror="this.parentElement.innerHTML='<span style=\'color:var(--gold);font-size:3rem\'>Z</span>'">
+        </div>
+        <div class="about-name">Muhammad Zeeshan</div>
+        <div class="about-role">Researcher & Analyst</div>
+        <div class="focus-tags" style="justify-content:center; margin-top:1.5rem">
+          <span class="tag">IR</span>
+          <span class="tag">Geopolitics</span>
+          <span class="tag">Research</span>
+          <span class="tag">Education</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <p class="section-label">Who We Are</p>
+        <h2 class="section-title" style="font-size:2rem">Global Insights<br>with Zeeshan</h2>
+        <div class="gold-divider" style="margin:0 0 2rem"></div>
+        <p class="about-text">Global Insights with Zeeshan is an independent research and educational platform created by Muhammad Zeeshan. The platform focuses on international relations, geopolitics, political economy, and global affairs.</p>
+        <p class="about-text">It aims to simplify complex issues and provide research-based knowledge to students, researchers, and the general public. In a world overwhelmed with information, this platform strives to provide clarity, context, and critical analysis.</p>
+        <p class="about-text">This initiative also supports aspiring analysts by offering internship opportunities in research and writing — creating a pipeline of informed, analytical thinkers who understand global affairs from a grounded, evidence-based perspective.</p>
+
+        <div style="border-left:3px solid var(--gold); padding-left:1.5rem; margin:2.5rem 0">
+          <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.15rem; color:var(--white-pure); line-height:1.7">"To promote awareness, critical thinking, and understanding of global affairs through research and education."</p>
+          <p style="font-family:'Cinzel',serif; font-size:0.7rem; letter-spacing:0.1em; color:var(--gold); margin-top:0.75rem">— Our Mission</p>
+        </div>
+
+        <div class="req-box" style="margin-top:2rem">
+          <div class="req-box-title">Platform Focus Areas</div>
+          <ul class="req-list">
+            <li>International Relations & Diplomatic Studies</li>
+            <li>Geopolitics & Strategic Affairs</li>
+            <li>Political Economy & Development</li>
+            <li>Pakistan's Foreign Policy & Regional Affairs</li>
+            <li>Research Methodology & Academic Writing</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:2rem">
+          <a class="btn-primary" onclick="showPage('blog')">Explore Our Research</a>
+          &nbsp;&nbsp;
+          <a class="btn-outline" onclick="showPage('contact')" style="display:inline-block; margin-top:0.5rem">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<!-- END ABOUT -->
+
+<!-- ══════════════════════════════════════ BLOG PAGE ══════════════════════════════════════ -->
+<div id="page-blog" class="page">
+
+  <div class="blog-hero">
+    <div style="max-width:1200px; margin:0 auto">
+      <p class="section-label">Research & Analysis</p>
+      <h1 class="section-title">Global Insights</h1>
+      <div class="gold-divider" style="margin:0 0 1.5rem"></div>
+      <p style="color:var(--text-body); max-width:600px; font-size:1rem">Research-based articles simplifying complex global issues across geopolitics, political economy, and international affairs.</p>
+      <div class="categories-bar" id="catBar" style="margin-top:2rem">
+        <button class="cat-btn active" onclick="filterCat(this,'all')">All</button>
+        <button class="cat-btn" onclick="filterCat(this,'global')">Global Affairs</button>
+        <button class="cat-btn" onclick="filterCat(this,'pakistan')">Pakistan Affairs</button>
+        <button class="cat-btn" onclick="filterCat(this,'geo')">Geopolitics</button>
+        <button class="cat-btn" onclick="filterCat(this,'economy')">Political Economy</button>
+        <button class="cat-btn" onclick="filterCat(this,'research')">Research & Analysis</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="blog-grid">
+      <div class="blog-main" id="blogMain">
+
+        <div class="featured-article" data-cat="geo">
+          <div class="featured-article-body">
+            <span class="card-category">Geopolitics</span>
+            <div class="featured-article-title">The Evolving Architecture of Global Power: From Unipolarity to Strategic Multipolarity</div>
+            <div class="featured-article-excerpt">The post-Cold War era is giving way to a complex multipolar world where regional powers increasingly assert their strategic autonomy. This analysis examines the structural shifts reshaping international order — from the rise of China's comprehensive national power to India's hedging strategy, and how middle powers like Turkey and Saudi Arabia are leveraging their geographic centrality to gain unprecedented diplomatic weight.</div>
+            <div class="card-footer" style="padding:0; border:none; margin-top:1rem">
+              <span class="card-date">May 2026</span>
+              <span class="card-read" style="cursor:default">12 min read</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-article" data-cat="pakistan">
+          <div class="featured-article-body">
+            <span class="card-category">Pakistan Affairs</span>
+            <div class="featured-article-title">Pakistan's Strategic Recalibration: Foreign Policy in the Age of Great Power Competition</div>
+            <div class="featured-article-excerpt">Pakistan finds itself at a pivotal crossroads as US-China rivalry intensifies. This piece examines how Islamabad navigates the dual pressures of its traditional alliance with Washington and its deepening economic ties with Beijing through CPEC — and what this balancing act means for regional stability in South Asia.</div>
+            <div class="card-footer" style="padding:0; border:none; margin-top:1rem">
+              <span class="card-date">April 2026</span>
+              <span class="card-read" style="cursor:default">10 min read</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-article" data-cat="economy">
+          <div class="featured-article-body">
+            <span class="card-category">Political Economy</span>
+            <div class="featured-article-title">De-Dollarization: Myth, Reality, and the Future of the Global Financial Order</div>
+            <div class="featured-article-excerpt">From BRICS payment systems to yuan-denominated oil trades, nations across the Global South are exploring alternatives to dollar hegemony. This analysis separates hype from substance, examining the structural barriers to de-dollarization and what realistic alternatives may emerge over the coming decade.</div>
+            <div class="card-footer" style="padding:0; border:none; margin-top:1rem">
+              <span class="card-date">March 2026</span>
+              <span class="card-read" style="cursor:default">15 min read</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-article" data-cat="global">
+          <div class="featured-article-body">
+            <span class="card-category">Global Affairs</span>
+            <div class="featured-article-title">The UN Security Council Reform Debate: Why It Matters More Than Ever</div>
+            <div class="featured-article-excerpt">The UN Security Council was designed for a world that no longer exists. With new powers demanding permanent seats and the veto system increasingly paralyzed by great power competition, this piece explores why reform is both urgently needed and structurally difficult to achieve.</div>
+            <div class="card-footer" style="padding:0; border:none; margin-top:1rem">
+              <span class="card-date">February 2026</span>
+              <span class="card-read" style="cursor:default">11 min read</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-article" data-cat="research">
+          <div class="featured-article-body">
+            <span class="card-category">Research & Analysis</span>
+            <div class="featured-article-title">How to Read a Foreign Policy Brief: A Student's Guide to Analytical Frameworks</div>
+            <div class="featured-article-excerpt">For students of international relations, learning to analyze foreign policy documents is a foundational skill. This guide introduces the key analytical frameworks — realist, liberal, and constructivist — and demonstrates how to apply them to real-world policy texts and diplomatic communications.</div>
+            <div class="card-footer" style="padding:0; border:none; margin-top:1rem">
+              <span class="card-date">January 2026</span>
+              <span class="card-read" style="cursor:default">8 min read</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-article" data-cat="geo">
+          <div class="featured-article-body">
+            <span class="card-category">Geopolitics</span>
+            <div class="featured-article-title">The Middle East After October 7: Shifting Alliances and New Fault Lines</div>
+            <div class="featured-article-excerpt">The Hamas-Israel conflict and its regional ramifications have dramatically reshuffled the geopolitical deck in the Middle East. Normalization processes stalled, proxy networks activated, and Iran's regional calculus shifted. This piece maps the new fault lines emerging from the conflict's aftermath.</div>
+            <div class="card-footer" style="padding:0; border:none; margin-top:1rem">
+              <span class="card-date">December 2025</span>
+              <span class="card-read" style="cursor:default">13 min read</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="blog-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title">Trending Topics</div>
+          <div class="sidebar-article">
+            <div class="sidebar-article-cat">Geopolitics</div>
+            <div class="sidebar-article-title">China-Taiwan Strait Dynamics in 2026</div>
+          </div>
+          <div class="sidebar-article">
+            <div class="sidebar-article-cat">Political Economy</div>
+            <div class="sidebar-article-title">IMF Conditionality and the Global South</div>
+          </div>
+          <div class="sidebar-article">
+            <div class="sidebar-article-cat">Pakistan Affairs</div>
+            <div class="sidebar-article-title">SCO and Pakistan's Pivot to Eurasia</div>
+          </div>
+          <div class="sidebar-article">
+            <div class="sidebar-article-cat">Global Affairs</div>
+            <div class="sidebar-article-title">Climate Geopolitics: Who Controls Green Energy?</div>
+          </div>
+          <div class="sidebar-article">
+            <div class="sidebar-article-cat">Research</div>
+            <div class="sidebar-article-title">Understanding Hybrid Warfare in the Modern Era</div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-title">About the Author</div>
+          <p style="font-size:0.9rem; color:var(--text-body); line-height:1.7; margin-bottom:1rem">Muhammad Zeeshan writes on international relations, geopolitics, and political economy. The platform aims to make global affairs accessible to students and researchers.</p>
+          <a class="btn-outline" onclick="showPage('about')" style="display:inline-block; font-size:0.65rem; padding:0.5rem 1.2rem">Learn More</a>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-title">Internship Opportunities</div>
+          <p style="font-size:0.9rem; color:var(--text-body); line-height:1.7; margin-bottom:1rem">We welcome IR students to join our research team as interns. Build your portfolio and gain real experience.</p>
+          <a class="btn-primary" onclick="showPage('internship')" style="display:inline-block; font-size:0.65rem; padding:0.5rem 1.2rem">Apply Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<!-- END BLOG -->
+
+<!-- ══════════════════════════════════════ INTERNSHIP PAGE ══════════════════════════════════════ -->
+<div id="page-internship" class="page">
+
+  <div class="intern-hero">
+    <p class="section-label">Internship Program</p>
+    <h1 class="section-title">Join the Research Team</h1>
+    <div class="gold-divider"></div>
+    <p style="color:var(--text-body); max-width:600px; margin:0 auto; font-size:1rem">We offer internship opportunities for students of International Relations and related fields. Build your career through real research experience.</p>
+  </div>
+
+  <section class="section">
+    <p class="section-label">Open Roles</p>
+    <h2 class="section-title">Internship Positions</h2>
+    <div class="gold-divider" style="margin:0 0 1rem"></div>
+    <div class="roles-grid">
+      <div class="role-card">
+        <div class="role-icon">🔬</div>
+        <div class="role-title">Research Intern</div>
+        <div class="role-desc">Conduct background research, literature reviews, and data gathering on global affairs topics. Support senior analysts in producing research briefs and reports. You'll develop rigorous research skills applicable across academia and policy sectors.</div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">✍️</div>
+        <div class="role-title">Content Writer</div>
+        <div class="role-desc">Write engaging, research-backed articles and analyses for our platform. Transform complex global issues into accessible, clear content for students and the general public. Ideal for those with a passion for writing and international affairs.</div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">🗺️</div>
+        <div class="role-title">Geopolitical Analyst</div>
+        <div class="role-desc">Analyze geopolitical events, regional dynamics, and foreign policy developments. Produce analytical reports examining the strategic dimensions of global events. Suitable for students with strong analytical and critical thinking skills.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="requirements-section">
+    <div class="section-inner">
+      <div style="text-align:center; margin-bottom:3rem">
+        <p class="section-label">Program Details</p>
+        <h2 class="section-title">Requirements & Benefits</h2>
+        <div class="gold-divider"></div>
+      </div>
+      <div class="req-grid">
+        <div class="req-box">
+          <div class="req-box-title">Requirements</div>
+          <ul class="req-list">
+            <li>Background in International Relations, Political Science, or related field</li>
+            <li>Strong interest in global affairs and current events</li>
+            <li>Basic research and writing skills</li>
+            <li>Ability to meet deadlines and work independently</li>
+            <li>Commitment to academic integrity and objectivity</li>
+          </ul>
+        </div>
+        <div class="req-box">
+          <div class="req-box-title">What You'll Gain</div>
+          <ul class="req-list">
+            <li>Official Certificate of Completion</li>
+            <li>Hands-on research experience in global affairs</li>
+            <li>Portfolio of published articles and analyses</li>
+            <li>Mentorship from experienced researchers</li>
+            <li>Professional network in IR and policy circles</li>
+          </ul>
+        </div>
+        <div class="req-box">
+          <div class="req-box-title">Program Structure</div>
+          <ul class="req-list">
+            <li>Flexible, remote-based internship</li>
+            <li>Assigned research topics and writing tasks</li>
+            <li>Regular feedback and editorial guidance</li>
+            <li>Collaborative team environment</li>
+            <li>Duration: 4–8 weeks (flexible)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="apply-cta">
+    <div style="max-width:600px; margin:0 auto; text-align:center">
+      <p class="section-label">Ready to Apply?</p>
+      <h2 class="section-title" style="margin-bottom:1rem">Take the First Step</h2>
+      <div class="gold-divider"></div>
+      <p style="color:var(--text-body); margin-bottom:2rem; font-size:1rem">Send us your application with a brief introduction, your area of interest, and a writing sample if available. We'll be in touch within a few days.</p>
+      <a class="btn-primary" onclick="showPage('contact')" style="margin-bottom:1rem; display:inline-block">Apply Now</a>
+      <p style="font-size:0.85rem; color:var(--silver)">Applications reviewed on a rolling basis</p>
+    </div>
+  </div>
+
+</div>
+<!-- END INTERNSHIP -->
+
+<!-- ══════════════════════════════════════ CONTACT PAGE ══════════════════════════════════════ -->
+<div id="page-contact" class="page">
+
+  <div class="contact-hero">
+    <p class="section-label">Get in Touch</p>
+    <h1 class="section-title">Contact Us</h1>
+    <div class="gold-divider"></div>
+    <p style="color:var(--text-body); max-width:500px; margin:0 auto; font-size:1rem">Whether you have a research inquiry, collaboration proposal, or internship application — we'd love to hear from you.</p>
+  </div>
+
+  <section class="section">
+    <div class="contact-grid">
+      <div>
+        <div class="contact-form">
+          <p class="section-label" style="margin-bottom:1.5rem">Send a Message</p>
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="form-input" type="text" placeholder="Your full name" id="contactName">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" type="email" placeholder="your@email.com" id="contactEmail">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <input class="form-input" type="text" placeholder="Research inquiry, internship, collaboration..." id="contactSubject">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Share your message, question, or application..." id="contactMessage"></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%" onclick="submitForm()">Send Message</button>
+          <div id="formSuccess" style="display:none; margin-top:1rem; text-align:center; color:var(--gold); font-family:'Cinzel',serif; font-size:0.8rem; letter-spacing:0.1em">
+            ✓ MESSAGE SENT SUCCESSFULLY
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-info">
+        <p class="section-label">Contact Information</p>
+        <h2 class="section-title" style="font-size:2rem; margin-bottom:1rem">Let's Connect</h2>
+        <div class="gold-divider" style="margin:0 0 2rem"></div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-value">globalinsightswithzeeshan@gmail.com</div>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon">🌍</div>
+          <div>
+            <div class="contact-info-label">Platform</div>
+            <div class="contact-info-value">Global Insights with Zeeshan</div>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon">🎓</div>
+          <div>
+            <div class="contact-info-label">Focus</div>
+            <div class="contact-info-value">International Relations, Geopolitics, Political Economy</div>
+          </div>
+        </div>
+
+        <p style="font-family:'Cinzel',serif; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin:2rem 0 1rem">Follow & Connect</p>
+        <div class="social-links">
+          <a class="social-link">YouTube</a>
+          <a class="social-link">LinkedIn</a>
+          <a class="social-link">Twitter/X</a>
+          <a class="social-link">Facebook</a>
+          <a class="social-link">Instagram</a>
+        </div>
+
+        <div class="notice" style="margin-top:2.5rem">
+          <strong>Internship Applications</strong><br>
+          <span style="font-size:0.85rem">Include your background, area of interest, and a writing sample when applying for internship positions.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<!-- END CONTACT -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-title">Global Insights with Zeeshan</div>
+    <div class="footer-tagline">Understanding the World Beyond Headlines</div>
+    <ul class="footer-links">
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('about')">About</a></li>
+      <li><a onclick="showPage('blog')">Insights</a></li>
+      <li><a onclick="showPage('internship')">Internship</a></li>
+      <li><a onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2026 Global Insights with Zeeshan · All rights reserved · globalinsightswithzeeshan@gmail.com</div>
+  </div>
+</footer>
+
+<script>
+  // Page navigation
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    const navEl = document.getElementById('nav-' + name);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function closeMenu() {
+    document.getElementById('navLinks').classList.remove('open');
+  }
+
+  // Blog filter
+  function filterCat(btn, cat) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const articles = document.querySelectorAll('#blogMain .featured-article');
+    articles.forEach(a => {
+      if (cat === 'all' || a.dataset.cat === cat) {
+        a.style.display = 'block';
+      } else {
+        a.style.display = 'none';
+      }
+    });
+  }
+
+  // Form submit
+  function submitForm() {
+    const name = document.getElementById('contactName').value;
+    const email = document.getElementById('contactEmail').value;
+    const message = document.getElementById('contactMessage').value;
+    if (!name || !email || !message) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    document.getElementById('formSuccess').style.display = 'block';
+    document.getElementById('contactName').value = '';
+    document.getElementById('contactEmail').value = '';
+    document.getElementById('contactSubject').value = '';
+    document.getElementById('contactMessage').value = '';
+    setTimeout(() => { document.getElementById('formSuccess').style.display = 'none'; }, 4000);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); } });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.article-card, .role-card, .req-box, .featured-article').forEach(el => {
+    el.classList.add('scroll-reveal');
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
